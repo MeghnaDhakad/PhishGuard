@@ -1,0 +1,62 @@
+{
+  "source_file": "Balanced_Dataset.csv",
+  "raw_rows": 198450,
+  "missing_body": 3,
+  "missing_label": 0,
+  "invalid_label": 0,
+  "raw_class_counts": {
+    "0": 99225,
+    "1": 99222
+  },
+  "exact_duplicate_rows_removed": 3552,
+  "max_body_chars_before_truncation": 4599644,
+  "too_short_after_cleaning_removed": 1054,
+  "near_duplicates_removed": 25717,
+  "near_duplicate_label_conflicts_removed": 237,
+  "final_rows": 168106,
+  "final_class_counts": {
+    "legitimate": 88356,
+    "phishing": 79750
+  },
+  "phishing_share": 0.4744,
+  "split_sizes": {
+    "train": 117674,
+    "validation": 25216,
+    "test": 25216
+  },
+  "split_class_counts": {
+    "train": {
+      "legitimate": 61849,
+      "phishing": 55825
+    },
+    "validation": {
+      "legitimate": 13254,
+      "phishing": 11962
+    },
+    "test": {
+      "legitimate": 13253,
+      "phishing": 11963
+    }
+  },
+  "median_body_chars": 799,
+  "numeric_features": [
+    "num_urls",
+    "max_url_length",
+    "has_ip_url",
+    "has_shortener",
+    "has_http_only_url",
+    "has_at_in_url",
+    "urgency_hits",
+    "threat_hits",
+    "reward_hits",
+    "financial_hits",
+    "credential_noun_hits",
+    "exclamation_ratio",
+    "question_ratio",
+    "uppercase_ratio",
+    "digit_ratio",
+    "dollar_signs",
+    "log_length"
+  ],
+  "tfidf_max_features": 30000
+}

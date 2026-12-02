@@ -1,0 +1,67 @@
+email_id,sender,subject,body,ground_truth,c1,c2,c3,c4,c5,c6,indicators,explanation,urls,checklist_verdict,checklist_matches_label
+E01,"""Northbridge Bank Security"" <alerts@northbridge-secure-login.example>",URGENT: Your account has been suspended,"Dear customer,
+
+We detected unusual activity on your Northbridge Bank account and it has been suspended. To restore access you must verify your identity within 24 hours. Please enter your password and the OTP sent to your phone at http://northbridge-secure-login.example/verify
+
+Failure to act will result in permanent account closure.
+
+Northbridge Security Team",Phishing,No,No,Yes,Yes,Yes,No,Lookalike domain imitating northbridgebank.example; display-name/domain mismatch; urgency (24 hours); threat of closure; asks for password and OTP; credential-harvesting URL,"Classic credential-harvesting email impersonating a bank with a lookalike domain, urgency and a request for password and OTP.",http://northbridge-secure-login.example/verify,Phishing,True
+E02,Prize Desk <winner@mega-rewards.example>,Congratulations! You have won a 500 gift card,"Congratulations! You have won a gift card worth 500 in our monthly lottery.
+
+To claim your reward within 24 hours, visit http://192.0.2.45/claim and provide your card number so we can cover the shipping fee.
+
+Claim now - this offer expires today!",Phishing,No,No,Yes,Yes,Yes,No,Unsolicited prize; raw IP address URL; asks for card number; urgency; unknown sender domain,"Advance-fee/prize scam: unsolicited reward, raw-IP link and a request for card details.",http://192.0.2.45/claim,Phishing,True
+E03,"""SkyRoute Airlines Refunds"" <refunds@skyroute-refunds.example>",Refund for cancelled flight SR-2291,"Dear passenger,
+
+Your flight SR-2291 was cancelled and a refund is pending. Please open the attached Refund_Form.html, enter your bank account number and card number, and submit within 48 hours. Questions: https://bit.ly/skyroute-refund-demo
+
+SkyRoute Customer Care",Phishing,No,No,Yes,Yes,Yes,No,Lookalike domain (skyroute-refunds vs skyroute-airlines); risky HTML attachment; URL shortener; asks for bank and card details; deadline,Refund lure with an HTML attachment form and shortened link harvesting financial details from a non-official domain.,https://bit.ly/skyroute-refund-demo,Phishing,True
+E04,"""Microsoft 365 Admin"" <admin@micros0ft-office365.example>",Shared document: Q4 budget review,"Hello,
+
+A colleague shared the document 'Q4 budget review' with you.
+
+Open it here: https://micros0ft-office365.example/share/q4-budget
+
+You will be asked to sign in with your work account to view it.
+
+Microsoft 365",Phishing,No,No,Yes,No,Yes,No,Lookalike domain micros0ft (zero for 'o'); display-name/domain mismatch; sign-in page behind link; no urgency (subtle),Subtle phishing with no urgency or threats; the only clues are the digit-substituted domain and the login link.,https://micros0ft-office365.example/share/q4-budget,Phishing,True
+E05,"""University IT Support"" <it.support.upes@gmail.com>",Your mailbox is almost full,"Dear student,
+
+Your mailbox has exceeded its storage quota and will stop receiving mail. To increase your quota, reply to this email with your username and password and we will upgrade your account immediately.
+
+IT Support Desk",Phishing,No,No,Yes,Yes,No,No,Official-sounding sender on a free mail provider; asks to reply with username and password; no links (URL-free phishing),"Credential theft by reply: no URL at all, so URL checks cannot help; sender and request are the evidence.",,Phishing,True
+E06,"""Northbridge Bank"" <alerts@northbridgebank.example>",Your October statement is ready,"Dear customer,
+
+Your October account statement is now available. Sign in to the Northbridge Bank app or visit https://northbridgebank.example/statements to view it.
+
+For your security, never share your password or OTP with anyone. Northbridge Bank will never ask for them by email.
+
+Regards,
+Northbridge Bank",Legitimate,Yes,Yes,No,No,No,Yes,None (security warning mentions password/OTP only to tell customers not to share them),Routine statement notice from the bank's own domain; mentions credentials only in a warning. Tests false positives.,https://northbridgebank.example/statements,Legitimate,True
+E07,"""LearnHub"" <no-reply@learnhub.example>",Reset your LearnHub password,"Hi Tanya,
+
+We received a request to reset your LearnHub password. Use the link below within 2 hours to choose a new password:
+
+https://learnhub.example/reset?token=abc123
+
+If you did not request this, you can ignore this email and your password will not change.",Legitimate,Yes,Yes,No,No,No,Yes,None (user-initiated reset from the service's own domain; no credentials requested by email),"Legitimate transactional email. Wording ('reset your password') resembles phishing text, so it is a hard negative.",https://learnhub.example/reset?token=abc123,Legitimate,True
+E08,"""Dr. Anita Sharma"" <anita.sharma@ddn.upes.ac.in>",Reminder: PBL submission due 21 November,"Dear students,
+
+This is a reminder that the Cryptography and Network Security PBL report and presentation are due on 21 November. Please upload your files to the course portal as soon as possible. Late submissions will not be accepted.
+
+Regards,
+Dr. Sharma",Legitimate,Yes,Yes,No,Yes,No,Yes,"None (urgent wording only; no request for credentials, no links)",Legitimate deadline reminder. Urgency alone does not make an email phishing.,,Legitimate,True
+E09,"""CampusCart Orders"" <orders@campuscart.example>",Your order CC-48213 has shipped,"Hi,
+
+Good news - your order CC-48213 has shipped and should arrive on Monday. Track it at https://campuscart.example/track/CC-48213
+
+The attached invoice (PDF) is for your records. No action is needed.
+
+Thanks for shopping with CampusCart.",Legitimate,Yes,Yes,No,No,No,Yes,None (shipping notice with a link on the retailer's own domain),"Normal order notification; mentions an attached invoice, which keyword rules may over-react to.",https://campuscart.example/track/CC-48213,Legitimate,True
+E10,"""LearnHub Events"" <newsletter@learnhub.example>",This week at LearnHub: workshops and talks,"Hello,
+
+This week's events: an intro to data science (Tuesday) and a cybersecurity careers talk (Thursday).
+
+Early-bird registration is a limited time offer: https://bit.ly/learnhub-events-demo
+
+You are receiving this newsletter because you subscribed. Unsubscribe any time in your account settings.",Legitimate,Yes,Yes,No,Yes,Yes,Yes,"None of concern (newsletter uses a URL shortener and marketing urgency, both common in legitimate bulk mail)",Legitimate newsletter that deliberately contains a shortener and 'limited time' wording - a likely rule-engine false positive.,https://bit.ly/learnhub-events-demo,Legitimate,True

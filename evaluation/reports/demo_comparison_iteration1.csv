@@ -1,0 +1,11 @@
+email_id,ground_truth,ml_prediction,ml_p_phishing,rule_score,rule_category,rule_result,final_verdict,final_3class,disagreement,ai_prediction,ml_correct,rules_correct,final_correct,final_unsafe_error
+E01,Phishing,Phishing,1.0,85,High,Phishing,Phishing,Phishing,False,not provided,True,True,True,False
+E02,Phishing,Phishing,1.0,65,High,Phishing,Phishing,Phishing,False,not provided,True,True,True,False
+E03,Phishing,Phishing,0.784,100,High,Phishing,Phishing,Phishing,False,not provided,True,True,True,False
+E04,Phishing,Phishing,0.831,45,Medium,Suspicious,Phishing (likely),Phishing,False,not provided,True,False,True,False
+E05,Phishing,Phishing,0.998,25,Low,Legitimate,Suspicious / Needs Manual Review,Suspicious,True,not provided,True,False,False,False
+E06,Legitimate,Phishing,0.979,0,Low,Legitimate,Suspicious / Needs Manual Review,Suspicious,True,not provided,False,True,False,False
+E07,Legitimate,Phishing,0.623,25,Low,Legitimate,Suspicious / Needs Manual Review,Suspicious,True,not provided,False,True,False,False
+E08,Legitimate,Legitimate,0.062,15,Low,Legitimate,Likely Legitimate,Legitimate,False,not provided,True,True,True,False
+E09,Legitimate,Legitimate,0.017,15,Low,Legitimate,Likely Legitimate,Legitimate,False,not provided,True,True,True,False
+E10,Legitimate,Legitimate,0.199,40,Medium,Suspicious,Suspicious / Needs Manual Review,Suspicious,False,not provided,True,False,False,False
